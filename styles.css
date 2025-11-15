@@ -1,0 +1,211 @@
+/* Cores: roxo dominante e branco */
+:root{
+  --purple:#6B21A8; /* roxo principal */
+  --purple-600:#5a1598;
+  --purple-dark:#4B0F7A;
+  --white:#ffffff;
+  --muted:#6b6b7a;
+  --container-width:1100px;
+}
+*{box-sizing:border-box}
+body{font-family:Inter, system-ui, Arial, sans-serif;margin:0;color:#111;background:linear-gradient(180deg,#fff,#fcf9ff);-webkit-font-smoothing:antialiased}
+.container{max-width:var(--container-width);margin:0 auto;padding:0 20px}
+
+/* Header */
+.site-header{background:linear-gradient(90deg,var(--purple),var(--purple-dark));color:var(--white);position:sticky;top:0;z-index:40;box-shadow:0 6px 18px rgba(107,33,168,0.12)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+.brand{font-weight:800;font-size:1.4rem;letter-spacing:0.3px}
+.nav{display:flex;gap:16px;align-items:center}
+.nav-link{color:rgba(255,255,255,0.95);text-decoration:none;font-weight:600}
+.nav-link.cta{background:var(--white);color:var(--purple);padding:8px 14px;border-radius:10px;font-weight:700}
+
+/* Hero */
+.hero{padding:72px 0}
+.hero-inner{display:flex;gap:40px;align-items:center;justify-content:space-between}
+.hero-content{flex:1}
+.hero h1{font-size:2.6rem;margin:0 0 12px;color:var(--white);line-height:1.02}
+.lead{color:rgba(255,255,255,0.85);margin-bottom:18px;font-size:1.05rem}
+.hero-cta{display:flex;gap:12px}
+.btn{display:inline-block;padding:12px 18px;border-radius:12px;text-decoration:none;font-weight:800;border:2px solid transparent;cursor:pointer}
+.btn.primary{background:var(--purple);color:var(--white);box-shadow:0 8px 24px rgba(107,33,168,0.16)}
+.btn.primary:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--purple);border-color:var(--purple);}
+
+.hero-media{width:560px;max-width:48%;flex-shrink:0}
+.video-placeholder{width:100%;aspect-ratio:16/9;border-radius:14px;background:linear-gradient(180deg,#081226,#0f1630);box-shadow:0 18px 48px rgba(2,6,23,0.6);position:relative;overflow:hidden;border:4px solid rgba(0,0,0,0.25)}
+.hero-thumb{width:100%;height:100%;object-fit:cover;display:block;border-radius:10px}
+
+/* Removido o play overlay; adicionar listras roxas ao redor da thumb */
+.video-placeholder{position:relative;padding:10px;border-radius:18px;background:linear-gradient(180deg,#ffffff 0%, #f7eefc 60%);box-shadow:0 18px 48px rgba(2,6,23,0.06);overflow:visible;border:0}
+.video-placeholder::before{content:"";position:absolute;left:-8px;top:-8px;right:-8px;bottom:-8px;border-radius:22px;background:repeating-linear-gradient(45deg, rgba(107,33,168,0.18) 0 6px, transparent 6px 12px);z-index:0;pointer-events:none;filter:blur(0.2px);animation:stripeMove 6s linear infinite}
+.video-placeholder .hero-thumb{position:relative;z-index:1;display:block}
+
+@keyframes stripeMove{from{background-position:0 0}to{background-position:60px 0}}
+
+/* Ajustar cores do hero para fundo claro com degradê roxo */
+.hero.hero-dark{background-image:linear-gradient(180deg,#ffffff 0%, #fbf4ff 40%, rgba(107,33,168,0.06) 100%);background-size:cover;color:var(--purple-dark);padding-top:80px;padding-bottom:80px}
+.hero h1{color:var(--purple-dark)}
+.lead{color:var(--muted)}
+
+/* HERO DARK BACKGROUND: degradê + padrão sutil */
+.hero.hero-dark{background-image:radial-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),linear-gradient(180deg,#031226 0%, #071427 60%);
+  background-size: 20px 20px, cover; color:var(--white); padding-top:80px; padding-bottom:120px}
+
+.media-square.small{max-width:260px}
+
+.section{padding:54px 0}
+.section h2{margin:0 0 18px;color:var(--purple)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#fff;border-radius:12px;padding:20px;box-shadow:0 10px 30px rgba(107,33,168,0.06);border:1px solid rgba(107,33,168,0.04)}
+.card-icon{width:48px;height:48px;border-radius:12px;background:rgba(107,33,168,0.07);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--purple);margin-bottom:10px}
+
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.feature-item h3{margin-top:12px}
+
+/* Estilos para a seção de funcionalidades (text-only) */
+.features-list{background:transparent;padding:32px 0}
+.features-list .container{max-width:920px}
+.features-list h2{font-size:1.6rem;color:var(--purple);margin-bottom:8px}
+.features-list .lead{color:var(--muted);margin-bottom:18px;font-size:1.05rem}
+.features-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:18px}
+.feature-card{display:flex;gap:14px;align-items:flex-start;padding:18px;background:linear-gradient(180deg,#ffffff,#fbf4ff);border-radius:12px;box-shadow:0 10px 30px rgba(107,33,168,0.04);border:1px solid rgba(107,33,168,0.06)}
+.feature-card .fc-left{width:46px;height:46px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,var(--purple),var(--purple-600));color:#fff;font-weight:800;font-size:1.15rem}
+.feature-card .fc-body h3{margin:0 0 8px;color:var(--purple-dark);font-size:1.05rem}
+.feature-card .fc-body p{margin:0;color:#333;line-height:1.6}
+
+@media (max-width:900px){
+  .features-grid{grid-template-columns:1fr}
+  .feature-card{padding:14px}
+  .feature-card .fc-left{width:40px;height:40px}
+}
+
+@media (max-width:900px){
+  .features-list .container{padding:0 18px}
+  .features-list h2{font-size:1.35rem}
+  .features-grid .feature-item{padding:12px 0}
+}
+
+
+.cta-band{background:linear-gradient(90deg, rgba(107,33,168,0.95) 0%, rgba(107,33,168,0.6) 40%, rgba(255,255,255,0) 100%);text-align:center;padding:54px 0 80px;display:flex;align-items:center;position:relative;overflow:visible}
+.cta-band .container{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.cta-band h2{color:var(--white);margin:0;font-size:1.4rem}
+.cta-band .btn.primary{background:#00a6ff;color:#002b3a;box-shadow:0 12px 30px rgba(0,162,255,0.18);padding:14px 22px;border-radius:12px}
+
+/* Barra rolante agora como elemento posicionado dentro do CTA (abaixo) */
+.scroll-names-inline{position:relative;display:block;width:100%;padding:8px 0;margin:28px 0 8px;background:transparent}
+.scroll-names-inline .scrolling-wrapper{width:100%;overflow:hidden}
+.scrolling-track{display:flex;gap:20px;align-items:center;white-space:nowrap;animation:scroll-left 16s linear infinite;padding:4px 0}
+.pill{display:flex;align-items:center;gap:8px;background:transparent;color:var(--purple);padding:6px 10px;border-radius:6px;font-weight:700;letter-spacing:0.4px;font-size:0.95rem}
+.pill .icon{width:22px;height:22px;border-radius:50%;background:var(--purple);display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:700;box-shadow:none;font-size:0.85rem}
+
+@keyframes scroll-left{
+  0%{transform:translateX(0)}
+  100%{transform:translateX(-50%)}
+}
+
+@media (max-width:900px){
+  .hero-media{width:100%;max-width:100%}
+  .hero-inner{flex-direction:column-reverse;gap:20px;text-align:center}
+  .video-placeholder{aspect-ratio:16/9;width:90%;margin:0 auto}
+  .hero h1{font-size:1.9rem}
+}
+
+/* Pricing single card styles */
+.pricing-single .price-card{max-width:760px;margin:10px auto;padding:32px;border-radius:16px;background:linear-gradient(180deg,#ffffff,#fbf4ff);box-shadow:0 20px 50px rgba(107,33,168,0.08);border:1px solid rgba(107,33,168,0.06);text-align:center}
+.pricing-single .price-header h2{margin:0;font-size:1.6rem;color:var(--purple-dark)}
+.pricing-single .price-sub{margin:6px 0 18px;color:var(--muted)}
+.pricing-single .price-figure{font-size:2rem;color:var(--purple-dark);margin:8px 0}
+.pricing-single .price{font-weight:900;font-size:3.6rem;line-height:1}
+.pricing-single .cents{font-size:1.4rem;margin-left:4px}
+.pricing-single .price-features{list-style:none;padding:0;margin:16px 0 22px;color:#444}
+.pricing-single .price-features li{padding:8px 0;border-top:1px dashed rgba(0,0,0,0.04)}
+.pricing-single .price-cta .btn.primary{background:linear-gradient(90deg,var(--purple),var(--purple-600));color:#fff;padding:12px 20px;border-radius:10px}
+
+@media (max-width:900px){
+  .pricing-single .price-card{padding:22px}
+  .pricing-single .price{font-size:2.6rem}
+}
+
+
+.footer-cta{background:#fbf8ff;padding:48px 0}
+.contact-form{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.contact-form input{padding:12px;border-radius:10px;border:1px solid #ece8f4;flex:1;min-width:200px}
+
+.site-footer{padding:20px 0;background:transparent;border-top:1px solid rgba(0,0,0,0.04)}
+.site-footer .container{display:flex;justify-content:space-between;align-items:center}
+.footer-links a{margin-left:12px;color:var(--muted);text-decoration:none}
+
+/* Responsividade */
+@media (max-width:900px){
+  .hero-inner{flex-direction:column;text-align:center}
+  .hero-media{max-width:80%;width:80%}
+  .grid{grid-template-columns:1fr}
+  .grid-2{grid-template-columns:1fr}
+  .site-footer .container{flex-direction:column;gap:8px}
+  .hero h1{font-size:1.8rem}
+}
+
+/* MOBILE OPTIMIZATIONS - only for widths <=900px */
+@media (max-width:900px){
+  /* Hero: stack content, make CTA full width and spacing comfortable */
+  .hero{padding-top:36px;padding-bottom:40px}
+  .hero-inner{gap:16px;align-items:center}
+  .hero-content{width:100%;padding:0 12px}
+  .hero-cta{flex-direction:column;gap:12px;align-items:center;margin-top:8px}
+  .btn.primary.big{width:100%;max-width:360px;padding:14px 18px}
+  .btn.ghost{width:100%;max-width:360px}
+
+  /* Media / thumb: ensure it fits and keeps ratio */
+  .hero-media{width:100%;max-width:720px}
+  .video-placeholder{width:100%;aspect-ratio:16/9;margin:12px auto}
+
+  /* Scrolling pills: slightly larger touch targets */
+  .scroll-names-inline{padding:12px 0;margin:18px 0}
+  .pill{padding:8px 12px;font-size:0.95rem}
+
+  /* Features grid -> single column with comfortable padding */
+  .features-grid{grid-template-columns:1fr;gap:14px;margin-top:14px;padding:0 12px}
+  .feature-card{padding:12px;align-items:center}
+  .feature-card .fc-left{width:44px;height:44px;border-radius:10px;font-size:1.05rem}
+  .feature-card .fc-body h3{font-size:1rem}
+  .feature-card .fc-body p{font-size:0.95rem}
+
+  /* Pricing & footer tweaks */
+  .pricing-single .price-card{padding:20px}
+  .pricing-single .price{font-size:2.6rem}
+
+  /* Contact form stacks */
+  .contact-form{flex-direction:column}
+  .contact-form input{width:100%}
+
+  /* Trust row center and scale avatars */
+  .trust-row{justify-content:center}
+  .avatar{height:34px}
+}
+
+/* Further compact layout for small phones */
+@media (max-width:600px){
+  .hero h1{font-size:1.6rem}
+  .lead{font-size:0.98rem}
+  .feature-card .fc-left{width:40px;height:40px}
+  .feature-card .fc-body h3{font-size:0.98rem}
+  .feature-card .fc-body p{font-size:0.92rem}
+  .pricing-single .price{font-size:2.2rem}
+  .btn.primary.big{padding:12px}
+}
+
+/* Avatares pequenos (clientes satisfeitos) usados abaixo do CTA */
+.trust-row{display:flex;align-items:center;gap:12px;margin-top:14px}
+.avatars{display:flex;gap:8px;align-items:center}
+.avatars{display:flex;gap:8px;align-items:center;overflow:auto}
+.avatar{height:40px;width:auto;object-fit:contain;border:0;background:transparent;box-shadow:none;display:block}
+.trust-text{color:rgba(255,255,255,0.9);font-size:0.95rem}
+
+@media (max-width:600px){
+  .avatars .avatar{width:26px;height:26px;border-width:1px}
+  .trust-text{font-size:0.9rem}
+}
+
+/* Small helpers */
+.lead small{color:#8b86a0}
+
